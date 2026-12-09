@@ -170,7 +170,7 @@
       h += '<li><details><summary><span class="lt">' + esc(t.name) + '</span><span class="lc">' + t.quotes.length + " quote" + (t.quotes.length === 1 ? "" : "s") + " · " + ns + " chat" + (ns === 1 ? "" : "s") + (mine[t.id] ? " · your log: " + mine[t.id].n : "") + "</span></summary>";
       h += '<p class="todo"><b>What you can do:</b> ' + esc(t.counter) + "</p>";
       if (t.facts) h += '<p class="small muted">' + esc(t.facts) + "</p>";
-      h += '<ol class="quotes">' + t.quotes.map(function (q) { return '<li><blockquote>' + esc(q.text) + '</blockquote><div class="meta small">' + esc(nice(q.date)) + " · " + esc(q.channel) + " · " + esc(q.session) + " · " + esc(q.who) + " · " + esc(q.sourceType) + "</div></li>"; }).join("") + "</ol></details></li>";
+      h += '<ol class="quotes">' + t.quotes.map(function (q) { return '<li><blockquote>' + esc(q.text) + '</blockquote><div class="meta small">' + esc(nice(q.date)) + " · " + esc(q.channel) + " · " + esc(q.session) + " · " + esc(q.who) + " · " + esc(q.sourceType) + (q.outcome ? " · " + esc(q.outcome) : "") + "</div></li>"; }).join("") + "</ol></details></li>";
     });
     h += "</ul>" + howto("<p>Seed entries come from one member's saved chat records, with names replaced by labels like \"Rep A\". [Brackets] mark redactions.</p><p>Only verbatim, dated quotes are included. Tag your own log events to see your counts here.</p>");
     el.innerHTML = h;
